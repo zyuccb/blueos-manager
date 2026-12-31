@@ -1,36 +1,63 @@
 <template>
   <stack class="wrap">
-    <stack class="top">
-      <text class="brand">BlueOS</text>
-      <text class="brandSmall">MANAGER</text>
-    </stack>
+    <stack class="page">
+      <text class="title">管理器</text>
+      <text class="subtitle">BlueOS Manager</text>
+      <text class="topRight" show="{{clock === true}}" style="color: {{accent}}">{{hh}}:{{mm}}</text>
+      <text class="topRightMuted" show="{{clock === false}}">本地</text>
 
-    <stack class="card">
-      <stack class="statusRow">
-        <stack class="dot"></stack>
-        <text class="installed">已安装</text>
-      </stack>
-      <text class="version">管理器核心 1.0.0</text>
+      <stack class="content" show="{{tab === 'modules'}}">
+        <text class="sectionTitle">本地模块</text>
 
-      <stack class="row">
-        <text class="key">设备</text>
-        <text class="value">vivo WATCH GT 2</text>
-      </stack>
-      <stack class="row">
-        <text class="key">系统</text>
-        <text class="value">BlueOS 3</text>
-      </stack>
-      <stack class="row">
-        <text class="key">内核</text>
-        <text class="value">不适用（BlueOS）</text>
-      </stack>
-    </stack>
+        <stack class="moduleCard">
+          <text class="moduleName">蓝色主题</text>
+          <text class="moduleDesc">把管理器强调色改为蓝色</text>
+          <stack class="moduleBtn" style="background-color: {{accent}}" onclick="toggleBlue">
+            <text class="moduleBtnText" show="{{blue === true}}">卸载</text>
+            <text class="moduleBtnText" show="{{blue === false}}">安装</text>
+          </stack>
+        </stack>
 
-    <stack class="bottom">
-      <stack class="uninstall" onclick="onUninstall">
-        <text class="uninstallText">卸载管理器核心</text>
+        <stack class="moduleCard2">
+          <text class="moduleName">时钟卡片</text>
+          <text class="moduleDesc">在管理器顶部显示当前时间</text>
+          <stack class="moduleBtn" style="background-color: {{accent}}" onclick="toggleClock">
+            <text class="moduleBtnText" show="{{clock === true}}">卸载</text>
+            <text class="moduleBtnText" show="{{clock === false}}">安装</text>
+          </stack>
+        </stack>
       </stack>
-      <text class="note">本地管理核心 · 不涉及 Root / 分区</text>
+
+      <stack class="content" show="{{tab === 'settings'}}">
+        <stack class="settingsCard">
+          <text class="setKey" style="top: 18px;">管理器核心</text>
+          <text class="setValue" style="top: 18px;">已安装 1.0.1</text>
+          <text class="setKey" style="top: 54px;">设备</text>
+          <text class="setValue" style="top: 54px;">vivo WATCH GT 2</text>
+          <text class="setKey" style="top: 90px;">系统</text>
+          <text class="setValue" style="top: 90px;">BlueOS 3</text>
+          <text class="setKey" style="top: 126px;">模式</text>
+          <text class="setValue" style="top: 126px;">本地 · 无 Root</text>
+          <text class="setKey" style="top: 162px;">模块</text>
+          <text class="setValue" style="top: 162px;">{{moduleCount}} 个</text>
+        </stack>
+
+        <stack class="resetBtn" onclick="onUninstallCore">
+          <text class="resetText">卸载管理器核心</text>
+        </stack>
+        <text class="settingsNote">仅本地核心 · 不涉及 Root / 分区</text>
+      </stack>
+
+      <stack class="nav">
+        <stack class="navItemLeft" onclick="showModules">
+          <text class="navTextActive" show="{{tab === 'modules'}}" style="color: {{accent}}">模块</text>
+          <text class="navText" show="{{tab !== 'modules'}}">模块</text>
+        </stack>
+        <stack class="navItemRight" onclick="showSettings">
+          <text class="navTextActive" show="{{tab === 'settings'}}" style="color: {{accent}}">设置</text>
+          <text class="navText" show="{{tab !== 'settings'}}">设置</text>
+        </stack>
+      </stack>
     </stack>
   </stack>
 </template>
@@ -41,94 +68,222 @@
     height: 514px;
     background-color: #0b0f14;
     flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .top {
-    width: 384px;
-    flex-direction: column;
-    align-items: center;
-    margin-top: 24px;
-  }
-  .brand {
-    color: #22c55e;
-    font-size: 32px;
-    font-weight: bold;
-    text-align: center;
-  }
-  .brandSmall {
-    color: #7d8590;
-    font-size: 16px;
-    margin-top: 4px;
-    text-align: center;
-  }
-  .card {
-    width: 384px;
-    background-color: #151b23;
-    border-radius: 20px;
-    padding: 20px;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .statusRow {
-    width: 344px;
-    flex-direction: row;
-    align-items: center;
-  }
-  .dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 6px;
-    background-color: #22c55e;
-    margin-right: 8px;
-  }
-  .installed {
-    color: #22c55e;
-    font-size: 36px;
-    font-weight: bold;
-  }
-  .version {
-    color: #f0f6fc;
-    font-size: 18px;
-    margin-top: 4px;
-  }
-  .row {
-    width: 344px;
-    flex-direction: row;
-    justify-content: space-between;
-    margin-top: 14px;
-  }
-  .key {
-    color: #8b949e;
-    font-size: 16px;
-  }
-  .value {
-    color: #e6edf3;
-    font-size: 16px;
-  }
-  .bottom {
-    width: 384px;
-    flex-direction: column;
-    align-items: center;
-    margin-bottom: 24px;
-  }
-  .uninstall {
-    width: 384px;
-    height: 60px;
-    background-color: #2d1517;
-    border-radius: 30px;
     justify-content: center;
     align-items: center;
   }
-  .uninstallText {
+  .page {
+    width: 432px;
+    height: 514px;
+  }
+  .title {
+    position: absolute;
+    left: 24px;
+    top: 24px;
+    width: 260px;
+    height: 36px;
+    color: #f0f6fc;
+    font-size: 28px;
+    font-weight: bold;
+    text-align: left;
+  }
+  .subtitle {
+    position: absolute;
+    left: 24px;
+    top: 60px;
+    width: 260px;
+    height: 20px;
+    color: #8b949e;
+    font-size: 14px;
+    text-align: left;
+  }
+  .topRight {
+    position: absolute;
+    left: 288px;
+    top: 28px;
+    width: 120px;
+    height: 28px;
+    font-size: 20px;
+    text-align: right;
+  }
+  .topRightMuted {
+    position: absolute;
+    left: 328px;
+    top: 30px;
+    width: 80px;
+    height: 22px;
+    color: #6e7681;
+    font-size: 14px;
+    text-align: right;
+  }
+  .content {
+    position: absolute;
+    left: 0px;
+    top: 96px;
+    width: 432px;
+    height: 340px;
+  }
+  .sectionTitle {
+    position: absolute;
+    left: 24px;
+    top: 0px;
+    width: 384px;
+    height: 24px;
+    color: #8b949e;
+    font-size: 16px;
+    text-align: left;
+  }
+  .moduleCard {
+    position: absolute;
+    left: 24px;
+    top: 32px;
+    width: 384px;
+    height: 96px;
+    background-color: #151b23;
+    border-radius: 18px;
+  }
+  .moduleCard2 {
+    position: absolute;
+    left: 24px;
+    top: 140px;
+    width: 384px;
+    height: 96px;
+    background-color: #151b23;
+    border-radius: 18px;
+  }
+  .moduleName {
+    position: absolute;
+    left: 16px;
+    top: 12px;
+    width: 230px;
+    height: 28px;
+    color: #f0f6fc;
+    font-size: 20px;
+    text-align: left;
+  }
+  .moduleDesc {
+    position: absolute;
+    left: 16px;
+    top: 42px;
+    width: 230px;
+    height: 36px;
+    color: #8b949e;
+    font-size: 13px;
+    text-align: left;
+  }
+  .moduleBtn {
+    position: absolute;
+    left: 260px;
+    top: 26px;
+    width: 110px;
+    height: 44px;
+    border-radius: 22px;
+  }
+  .moduleBtnText {
+    position: absolute;
+    left: 0px;
+    top: 8px;
+    width: 110px;
+    height: 28px;
+    color: #ffffff;
+    font-size: 15px;
+    text-align: center;
+  }
+  .settingsCard {
+    position: absolute;
+    left: 24px;
+    top: 0px;
+    width: 384px;
+    height: 220px;
+    background-color: #151b23;
+    border-radius: 18px;
+  }
+  .setKey {
+    position: absolute;
+    left: 16px;
+    width: 120px;
+    height: 22px;
+    color: #8b949e;
+    font-size: 16px;
+    text-align: left;
+  }
+  .setValue {
+    position: absolute;
+    left: 150px;
+    width: 218px;
+    height: 22px;
+    color: #e6edf3;
+    font-size: 16px;
+    text-align: right;
+  }
+  .resetBtn {
+    position: absolute;
+    left: 24px;
+    top: 240px;
+    width: 384px;
+    height: 56px;
+    background-color: #2d1517;
+    border-radius: 28px;
+  }
+  .resetText {
+    position: absolute;
+    left: 0px;
+    top: 14px;
+    width: 384px;
+    height: 28px;
     color: #f85149;
     font-size: 20px;
     text-align: center;
   }
-  .note {
+  .settingsNote {
+    position: absolute;
+    left: 24px;
+    top: 310px;
+    width: 384px;
+    height: 20px;
     color: #6e7681;
     font-size: 14px;
-    margin-top: 12px;
+    text-align: center;
+  }
+  .nav {
+    position: absolute;
+    left: 24px;
+    top: 448px;
+    width: 384px;
+    height: 56px;
+    background-color: #151b23;
+    border-radius: 28px;
+  }
+  .navItemLeft {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 192px;
+    height: 56px;
+  }
+  .navItemRight {
+    position: absolute;
+    left: 192px;
+    top: 0px;
+    width: 192px;
+    height: 56px;
+  }
+  .navText {
+    position: absolute;
+    left: 0px;
+    top: 16px;
+    width: 192px;
+    height: 28px;
+    color: #6e7681;
+    font-size: 18px;
+    text-align: center;
+  }
+  .navTextActive {
+    position: absolute;
+    left: 0px;
+    top: 16px;
+    width: 192px;
+    height: 28px;
+    font-size: 18px;
     text-align: center;
   }
 </style>
@@ -139,26 +294,124 @@ import prompt from '@system.prompt'
 import vibrator from '@system.vibrator'
 import storage from '@system.storage'
 
-function writeInstalled(value) {
+function getFlag(key) {
   try {
-    storage.setSync({ key: 'manager_installed', value: value })
-    return true
+    const v = storage.getSync({ key: key })
+    return v === '1' || v === 1 || v === true
+  } catch (e) {
+    return false
+  }
+}
+
+function setFlag(key, value) {
+  const v = value ? '1' : '0'
+  try {
+    storage.setSync({ key: key, value: v })
+    return
   } catch (e) {}
   try {
-    storage.set({ key: 'manager_installed', value: value })
-    return true
+    storage.set({ key: key, value: v })
   } catch (e) {}
-  return false
 }
 
 export default {
-  onUninstall() {
+  data: {
+    tab: 'modules',
+    accent: '#22c55e',
+    blue: false,
+    clock: false,
+    hh: '00',
+    mm: '00',
+    moduleCount: 0
+  },
+
+  onInit() {
+    if (!getFlag('manager_installed')) {
+      router.replace({ uri: '/pages/Home' })
+      return
+    }
+    this.reloadState()
+  },
+
+  onShow() {
+    if (!getFlag('manager_installed')) {
+      router.replace({ uri: '/pages/Home' })
+      return
+    }
+    this.reloadState()
+  },
+
+  onHide() {
+    this.stopClock()
+  },
+
+  onDestroy() {
+    this.stopClock()
+  },
+
+  reloadState() {
+    this.blue = getFlag('mod_blue')
+    this.clock = getFlag('mod_clock')
+    this.accent = this.blue ? '#3b82f6' : '#22c55e'
+    this.moduleCount = (this.blue ? 1 : 0) + (this.clock ? 1 : 0)
+    if (this.clock) {
+      this.startClock()
+    } else {
+      this.stopClock()
+    }
+  },
+
+  showModules() {
+    this.tab = 'modules'
+  },
+
+  showSettings() {
+    this.tab = 'settings'
+  },
+
+  toggleBlue() {
     try { vibrator.vibrate({ mode: 'short' }) } catch (e) {}
-    writeInstalled('0')
+    this.blue = !this.blue
+    setFlag('mod_blue', this.blue)
+    this.reloadState()
+  },
+
+  toggleClock() {
+    try { vibrator.vibrate({ mode: 'short' }) } catch (e) {}
+    this.clock = !this.clock
+    setFlag('mod_clock', this.clock)
+    this.reloadState()
+  },
+
+  onUninstallCore() {
+    try { vibrator.vibrate({ mode: 'short' }) } catch (e) {}
+    this.stopClock()
+    setFlag('mod_blue', false)
+    setFlag('mod_clock', false)
+    setFlag('manager_installed', false)
     try { prompt.showToast({ message: '管理器核心已卸载', duration: 1200 }) } catch (e) {}
     setTimeout(() => {
       router.replace({ uri: '/pages/Home' })
     }, 600)
+  },
+
+  startClock() {
+    this.stopClock()
+    const p2 = (n) => (n < 10 ? '0' + n : '' + n)
+    const tick = () => {
+      const d = new Date()
+      this.hh = p2(d.getHours())
+      this.mm = p2(d.getMinutes())
+      this._timer = setTimeout(tick, 30000)
+    }
+    tick()
+  },
+
+  stopClock() {
+    if (this._timer) {
+      clearTimeout(this._timer)
+      this._timer = null
+    }
   }
 }
 </script>
