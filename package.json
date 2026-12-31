@@ -1,6 +1,6 @@
 {
   "name": "blueos-manager",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "KSU-style local manager for vivo WATCH GT 2 (BlueOS 3)"
 }
