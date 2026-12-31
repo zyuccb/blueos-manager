@@ -1,0 +1,27 @@
+{
+  "appCategory": ["other"],
+  "config": {
+    "debug": true,
+    "designWidth": 432
+  },
+  "deviceTypeList": ["watch-square"],
+  "features": [
+    { "name": "system.router" },
+    { "name": "system.prompt" },
+    { "name": "system.vibrator" },
+    { "name": "system.storage" }
+  ],
+  "icon": "/assets/preview.png",
+  "minPlatformVersion": 1070,
+  "name": "BlueOS Manager",
+  "package": "com.zyuccb.blueos.manager",
+  "router": {
+    "entry": "pages/Home",
+    "pages": {
+      "pages/Home": { "component": "index" },
+      "pages/Dashboard": { "component": "index" }
+    }
+  },
+  "versionCode": 1,
+  "versionName": "1.0.0"
+}
