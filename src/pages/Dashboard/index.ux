@@ -6,6 +6,27 @@
       <text class="topRight" show="{{clock === true}}" style="color: {{accent}}">{{hh}}:{{mm}}</text>
       <text class="topRightMuted" show="{{clock === false}}">本地</text>
 
+      <stack class="content" show="{{tab === 'superuser'}}">
+        <stack class="rootCard">
+          <text class="rootLabel">Root 状态</text>
+          <text class="rootStatus">不适用</text>
+          <text class="rootNote">BlueOS 无内核 Root · 本地模拟</text>
+        </stack>
+
+        <stack class="suCard">
+          <text class="suName">BlueOS Manager</text>
+          <text class="suDesc">本地管理器核心</text>
+          <stack class="suBtn" style="background-color: {{accent}}" show="{{su_local === true}}" onclick="toggleSu">
+            <text class="suBtnText">已授权</text>
+          </stack>
+          <stack class="suBtnMuted" show="{{su_local === false}}" onclick="toggleSu">
+            <text class="suBtnTextMuted">授权</text>
+          </stack>
+        </stack>
+
+        <text class="suEmpty">暂无其他应用请求超级用户</text>
+      </stack>
+
       <stack class="content" show="{{tab === 'modules'}}">
         <text class="sectionTitle">本地模块</text>
 
@@ -31,7 +52,7 @@
       <stack class="content" show="{{tab === 'settings'}}">
         <stack class="settingsCard">
           <text class="setKey" style="top: 18px;">管理器核心</text>
-          <text class="setValue" style="top: 18px;">已安装 1.0.1</text>
+          <text class="setValue" style="top: 18px;">已安装 1.0.2</text>
           <text class="setKey" style="top: 54px;">设备</text>
           <text class="setValue" style="top: 54px;">vivo WATCH GT 2</text>
           <text class="setKey" style="top: 90px;">系统</text>
@@ -49,11 +70,15 @@
       </stack>
 
       <stack class="nav">
-        <stack class="navItemLeft" onclick="showModules">
+        <stack class="navItem1" onclick="showSuperuser">
+          <text class="navTextActive" show="{{tab === 'superuser'}}" style="color: {{accent}}">超级用户</text>
+          <text class="navText" show="{{tab !== 'superuser'}}">超级用户</text>
+        </stack>
+        <stack class="navItem2" onclick="showModules">
           <text class="navTextActive" show="{{tab === 'modules'}}" style="color: {{accent}}">模块</text>
           <text class="navText" show="{{tab !== 'modules'}}">模块</text>
         </stack>
-        <stack class="navItemRight" onclick="showSettings">
+        <stack class="navItem3" onclick="showSettings">
           <text class="navTextActive" show="{{tab === 'settings'}}" style="color: {{accent}}">设置</text>
           <text class="navText" show="{{tab !== 'settings'}}">设置</text>
         </stack>
@@ -121,6 +146,122 @@
     top: 96px;
     width: 432px;
     height: 340px;
+  }
+  .rootCard {
+    position: absolute;
+    left: 24px;
+    top: 0px;
+    width: 384px;
+    height: 110px;
+    background-color: #151b23;
+    border-radius: 18px;
+  }
+  .rootLabel {
+    position: absolute;
+    left: 16px;
+    top: 14px;
+    width: 200px;
+    height: 24px;
+    color: #8b949e;
+    font-size: 16px;
+    text-align: left;
+  }
+  .rootStatus {
+    position: absolute;
+    left: 16px;
+    top: 40px;
+    width: 200px;
+    height: 40px;
+    color: #f0f6fc;
+    font-size: 30px;
+    font-weight: bold;
+    text-align: left;
+  }
+  .rootNote {
+    position: absolute;
+    left: 16px;
+    top: 82px;
+    width: 352px;
+    height: 18px;
+    color: #6e7681;
+    font-size: 12px;
+    text-align: left;
+  }
+  .suCard {
+    position: absolute;
+    left: 24px;
+    top: 126px;
+    width: 384px;
+    height: 84px;
+    background-color: #151b23;
+    border-radius: 18px;
+  }
+  .suName {
+    position: absolute;
+    left: 16px;
+    top: 14px;
+    width: 220px;
+    height: 24px;
+    color: #f0f6fc;
+    font-size: 18px;
+    text-align: left;
+  }
+  .suDesc {
+    position: absolute;
+    left: 16px;
+    top: 40px;
+    width: 220px;
+    height: 20px;
+    color: #8b949e;
+    font-size: 13px;
+    text-align: left;
+  }
+  .suBtn {
+    position: absolute;
+    left: 266px;
+    top: 20px;
+    width: 100px;
+    height: 44px;
+    border-radius: 22px;
+  }
+  .suBtnText {
+    position: absolute;
+    left: 0px;
+    top: 8px;
+    width: 100px;
+    height: 28px;
+    color: #ffffff;
+    font-size: 14px;
+    text-align: center;
+  }
+  .suBtnMuted {
+    position: absolute;
+    left: 266px;
+    top: 20px;
+    width: 100px;
+    height: 44px;
+    background-color: #2d333b;
+    border-radius: 22px;
+  }
+  .suBtnTextMuted {
+    position: absolute;
+    left: 0px;
+    top: 8px;
+    width: 100px;
+    height: 28px;
+    color: #8b949e;
+    font-size: 14px;
+    text-align: center;
+  }
+  .suEmpty {
+    position: absolute;
+    left: 24px;
+    top: 222px;
+    width: 384px;
+    height: 24px;
+    color: #6e7681;
+    font-size: 13px;
+    text-align: center;
   }
   .sectionTitle {
     position: absolute;
@@ -253,37 +394,44 @@
     background-color: #151b23;
     border-radius: 28px;
   }
-  .navItemLeft {
+  .navItem1 {
     position: absolute;
     left: 0px;
     top: 0px;
-    width: 192px;
+    width: 128px;
     height: 56px;
   }
-  .navItemRight {
+  .navItem2 {
     position: absolute;
-    left: 192px;
+    left: 128px;
     top: 0px;
-    width: 192px;
+    width: 128px;
+    height: 56px;
+  }
+  .navItem3 {
+    position: absolute;
+    left: 256px;
+    top: 0px;
+    width: 128px;
     height: 56px;
   }
   .navText {
     position: absolute;
     left: 0px;
     top: 16px;
-    width: 192px;
+    width: 128px;
     height: 28px;
     color: #6e7681;
-    font-size: 18px;
+    font-size: 16px;
     text-align: center;
   }
   .navTextActive {
     position: absolute;
     left: 0px;
     top: 16px;
-    width: 192px;
+    width: 128px;
     height: 28px;
-    font-size: 18px;
+    font-size: 16px;
     text-align: center;
   }
 </style>
@@ -316,10 +464,11 @@ function setFlag(key, value) {
 
 export default {
   data: {
-    tab: 'modules',
+    tab: 'superuser',
     accent: '#22c55e',
     blue: false,
     clock: false,
+    su_local: false,
     hh: '00',
     mm: '00',
     moduleCount: 0
@@ -352,6 +501,7 @@ export default {
   reloadState() {
     this.blue = getFlag('mod_blue')
     this.clock = getFlag('mod_clock')
+    this.su_local = getFlag('su_local')
     this.accent = this.blue ? '#3b82f6' : '#22c55e'
     this.moduleCount = (this.blue ? 1 : 0) + (this.clock ? 1 : 0)
     if (this.clock) {
@@ -361,12 +511,22 @@ export default {
     }
   },
 
+  showSuperuser() {
+    this.tab = 'superuser'
+  },
+
   showModules() {
     this.tab = 'modules'
   },
 
   showSettings() {
     this.tab = 'settings'
+  },
+
+  toggleSu() {
+    try { vibrator.vibrate({ mode: 'short' }) } catch (e) {}
+    this.su_local = !this.su_local
+    setFlag('su_local', this.su_local)
   },
 
   toggleBlue() {
@@ -388,6 +548,7 @@ export default {
     this.stopClock()
     setFlag('mod_blue', false)
     setFlag('mod_clock', false)
+    setFlag('su_local', false)
     setFlag('manager_installed', false)
     try { prompt.showToast({ message: '管理器核心已卸载', duration: 1200 }) } catch (e) {}
     setTimeout(() => {
