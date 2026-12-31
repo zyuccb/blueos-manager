@@ -1,17 +1,15 @@
 <template>
   <stack class="wrap">
-    <stack class="top">
+    <stack class="page">
       <text class="brand">BlueOS</text>
       <text class="brandSmall">MANAGER</text>
-    </stack>
 
-    <stack class="card">
-      <text class="label">管理器核心</text>
-      <text class="status">未安装</text>
-      <text class="desc">点击下方按钮安装管理器本地核心</text>
-    </stack>
+      <stack class="card">
+        <text class="label">管理器核心</text>
+        <text class="status">未安装</text>
+        <text class="desc">点击下方按钮安装管理器本地核心</text>
+      </stack>
 
-    <stack class="bottom">
       <stack class="btn" onclick="onInstall">
         <text class="btnText">安装</text>
       </stack>
@@ -26,77 +24,102 @@
     height: 514px;
     background-color: #0b0f14;
     flex-direction: column;
+    justify-content: center;
     align-items: center;
-    justify-content: space-between;
   }
-  .top {
-    width: 384px;
-    flex-direction: column;
-    align-items: center;
-    margin-top: 24px;
+  .page {
+    width: 432px;
+    height: 514px;
   }
   .brand {
+    position: absolute;
+    left: 66px;
+    top: 38px;
+    width: 300px;
+    height: 40px;
     color: #22c55e;
     font-size: 32px;
     font-weight: bold;
     text-align: center;
   }
   .brandSmall {
+    position: absolute;
+    left: 66px;
+    top: 80px;
+    width: 300px;
+    height: 24px;
     color: #7d8590;
     font-size: 16px;
-    margin-top: 4px;
     text-align: center;
   }
   .card {
-    width: 384px;
+    position: absolute;
+    left: 40px;
+    top: 130px;
+    width: 352px;
+    height: 180px;
     background-color: #151b23;
     border-radius: 20px;
-    padding: 20px;
-    flex-direction: column;
-    align-items: center;
   }
   .label {
+    position: absolute;
+    left: 0px;
+    top: 18px;
+    width: 352px;
+    height: 24px;
     color: #8b949e;
     font-size: 18px;
     text-align: center;
   }
   .status {
+    position: absolute;
+    left: 0px;
+    top: 48px;
+    width: 352px;
+    height: 56px;
     color: #f0f6fc;
     font-size: 40px;
     font-weight: bold;
-    margin-top: 8px;
     text-align: center;
   }
   .desc {
+    position: absolute;
+    left: 20px;
+    top: 120px;
+    width: 312px;
+    height: 40px;
     color: #8b949e;
     font-size: 16px;
-    margin-top: 8px;
     text-align: center;
   }
-  .bottom {
-    width: 384px;
-    flex-direction: column;
-    align-items: center;
-    margin-bottom: 24px;
-  }
   .btn {
+    position: absolute;
+    left: 24px;
+    top: 378px;
     width: 384px;
     height: 72px;
     background-color: #22c55e;
     border-radius: 36px;
-    justify-content: center;
-    align-items: center;
   }
   .btnText {
+    position: absolute;
+    left: 0px;
+    top: 18px;
+    width: 384px;
+    height: 36px;
     color: #04130a;
     font-size: 26px;
     font-weight: bold;
     text-align: center;
   }
   .note {
+    position: absolute;
+    left: 24px;
+    top: 462px;
+    width: 384px;
+    height: 20px;
     color: #6e7681;
     font-size: 14px;
-    margin-top: 12px;
     text-align: center;
   }
 </style>
@@ -148,7 +171,7 @@ export default {
   onInstall() {
     try { vibrator.vibrate({ mode: 'short' }) } catch (e) {}
     writeInstalled('1')
-    try { storage.setSync({ key: 'manager_version', value: '1.0.0' }) } catch (e) {}
+    try { storage.setSync({ key: 'manager_version', value: '1.0.1' }) } catch (e) {}
     try { prompt.showToast({ message: '管理器核心已安装', duration: 1200 }) } catch (e) {}
     setTimeout(() => {
       router.replace({ uri: '/pages/Dashboard' })
