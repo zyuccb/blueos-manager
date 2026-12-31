@@ -53,10 +53,10 @@ jobs:
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-rpk
-          name: BlueOS Manager v1.0.0 (RPK)
+          tag_name: v1.0.1-rpk
+          name: BlueOS Manager v1.0.1 (RPK)
           body: |
-            BlueOS Manager v1.0.0 for vivo WATCH GT 2 (BlueOS 3, watch-square 432×514).
+            BlueOS Manager v1.0.1 for vivo WATCH GT 2 (BlueOS 3, watch-square 432×514).
 
             - 首次打开显示“未安装”，点击“安装”后初始化管理器本地核心
             - 不涉及 Root、内核模块或分区修改
