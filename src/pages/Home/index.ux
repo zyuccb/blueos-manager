@@ -171,7 +171,7 @@ export default {
   onInstall() {
     try { vibrator.vibrate({ mode: 'short' }) } catch (e) {}
     writeInstalled('1')
-    try { storage.setSync({ key: 'manager_version', value: '1.0.1' }) } catch (e) {}
+    try { storage.setSync({ key: 'manager_version', value: '1.0.2' }) } catch (e) {}
     try { prompt.showToast({ message: '管理器核心已安装', duration: 1200 }) } catch (e) {}
     setTimeout(() => {
       router.replace({ uri: '/pages/Dashboard' })
