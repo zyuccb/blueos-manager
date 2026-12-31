@@ -1,0 +1,64 @@
+name: Build BlueOS Manager RPK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install tools
+        shell: bash
+        run: |
+          set -eux
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full curl
+          node --version
+          npm --version
+
+      - name: Fetch BlueOS Studio toolchain
+        shell: bash
+        env:
+          BLUEOS_TOOLCHAIN_HOME: ${{ github.workspace }}/.blueos-toolchain
+        run: |
+          set -euxo pipefail
+          bash tools/fetch-toolchain.sh
+
+      - name: Build RPK
+        shell: bash
+        run: |
+          set -euxo pipefail
+          JAX="$GITHUB_WORKSPACE/.blueos-toolchain/bin/jax"
+          "$JAX" build 2>&1 | tee "$GITHUB_WORKSPACE/build.log"
+          if grep -q '^\[ERROR\]' "$GITHUB_WORKSPACE/build.log"; then
+            echo "Build error detected"
+            exit 1
+          fi
+          find dist -name '*.rpk' -print
+
+      - name: Upload RPK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: blueos-manager-rpk
+          path: dist/**/*.rpk
+          retention-days: 30
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0-rpk
+          name: BlueOS Manager v1.0.0 (RPK)
+          body: |
+            BlueOS Manager v1.0.0 for vivo WATCH GT 2 (BlueOS 3, watch-square 432×514).
+
+            - 首次打开显示“未安装”，点击“安装”后初始化管理器本地核心
+            - 不涉及 Root、内核模块或分区修改
+            - 通过 OrbitV（蓝河助手）→ 本地安装 → 选择 .rpk 安装到手表
+          files: dist/**/*.rpk
