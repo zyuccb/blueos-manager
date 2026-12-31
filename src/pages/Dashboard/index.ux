@@ -1,0 +1,164 @@
+<template>
+  <stack class="wrap">
+    <stack class="top">
+      <text class="brand">BlueOS</text>
+      <text class="brandSmall">MANAGER</text>
+    </stack>
+
+    <stack class="card">
+      <stack class="statusRow">
+        <stack class="dot"></stack>
+        <text class="installed">已安装</text>
+      </stack>
+      <text class="version">管理器核心 1.0.0</text>
+
+      <stack class="row">
+        <text class="key">设备</text>
+        <text class="value">vivo WATCH GT 2</text>
+      </stack>
+      <stack class="row">
+        <text class="key">系统</text>
+        <text class="value">BlueOS 3</text>
+      </stack>
+      <stack class="row">
+        <text class="key">内核</text>
+        <text class="value">不适用（BlueOS）</text>
+      </stack>
+    </stack>
+
+    <stack class="bottom">
+      <stack class="uninstall" onclick="onUninstall">
+        <text class="uninstallText">卸载管理器核心</text>
+      </stack>
+      <text class="note">本地管理核心 · 不涉及 Root / 分区</text>
+    </stack>
+  </stack>
+</template>
+
+<style>
+  .wrap {
+    width: 432px;
+    height: 514px;
+    background-color: #0b0f14;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .top {
+    width: 384px;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 24px;
+  }
+  .brand {
+    color: #22c55e;
+    font-size: 32px;
+    font-weight: bold;
+    text-align: center;
+  }
+  .brandSmall {
+    color: #7d8590;
+    font-size: 16px;
+    margin-top: 4px;
+    text-align: center;
+  }
+  .card {
+    width: 384px;
+    background-color: #151b23;
+    border-radius: 20px;
+    padding: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .statusRow {
+    width: 344px;
+    flex-direction: row;
+    align-items: center;
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 6px;
+    background-color: #22c55e;
+    margin-right: 8px;
+  }
+  .installed {
+    color: #22c55e;
+    font-size: 36px;
+    font-weight: bold;
+  }
+  .version {
+    color: #f0f6fc;
+    font-size: 18px;
+    margin-top: 4px;
+  }
+  .row {
+    width: 344px;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 14px;
+  }
+  .key {
+    color: #8b949e;
+    font-size: 16px;
+  }
+  .value {
+    color: #e6edf3;
+    font-size: 16px;
+  }
+  .bottom {
+    width: 384px;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+  .uninstall {
+    width: 384px;
+    height: 60px;
+    background-color: #2d1517;
+    border-radius: 30px;
+    justify-content: center;
+    align-items: center;
+  }
+  .uninstallText {
+    color: #f85149;
+    font-size: 20px;
+    text-align: center;
+  }
+  .note {
+    color: #6e7681;
+    font-size: 14px;
+    margin-top: 12px;
+    text-align: center;
+  }
+</style>
+
+<script>
+import router from '@system.router'
+import prompt from '@system.prompt'
+import vibrator from '@system.vibrator'
+import storage from '@system.storage'
+
+function writeInstalled(value) {
+  try {
+    storage.setSync({ key: 'manager_installed', value: value })
+    return true
+  } catch (e) {}
+  try {
+    storage.set({ key: 'manager_installed', value: value })
+    return true
+  } catch (e) {}
+  return false
+}
+
+export default {
+  onUninstall() {
+    try { vibrator.vibrate({ mode: 'short' }) } catch (e) {}
+    writeInstalled('0')
+    try { prompt.showToast({ message: '管理器核心已卸载', duration: 1200 }) } catch (e) {}
+    setTimeout(() => {
+      router.replace({ uri: '/pages/Home' })
+    }, 600)
+  }
+}
+</script>
